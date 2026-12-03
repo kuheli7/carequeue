@@ -22,7 +22,7 @@ function queueScore(issuedAt, priority = false) {
 // Rough wait estimate: the people ahead are shared between the open counters.
 function estimateWaitMinutes(ahead, counters, avgConsultMinutes) {
   if (ahead <= 0) return 0;
-  return Math.floor(ahead / counters) * avgConsultMinutes;
+  return Math.ceil(ahead / counters) * avgConsultMinutes;
 }
 
 function cleanName(value) {

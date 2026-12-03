@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Staff console</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">+</div>
+      <div>
+        <h1 data-clinic-name>CareQueue Clinic</h1>
+        <p data-clinic-tagline>Outpatient Department</p>
+      </div>
+    </div>
+    <nav>
+      <a href="./">Take a token</a>
+      <a href="display">Waiting room</a>
+      <a href="staff" class="active">Staff</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="card login" id="login-card">
+      <h2>Staff sign in</h2>
+      <p class="muted">Enter the counter PIN to call patients.</p>
+      <form id="login-form">
+        <label for="pin">Staff PIN</label>
+        <input type="password" id="pin" inputmode="numeric" autocomplete="off">
+        <button type="submit" class="btn primary">Sign in</button>
+      </form>
+      <p class="error" id="login-error" hidden></p>
+    </section>
+
+    <div class="staff" id="console" hidden>
+      <section class="card">
+        <h2>Counter</h2>
+        <p class="muted">Choose your counter, then call the next patient when you are free.</p>
+        <div class="counter-pick" id="counter-pick"></div>
+        <button class="btn primary call-btn" id="call-btn">Call next patient</button>
+        <div class="last-call" id="last-call" hidden>
+          <p id="last-call-label">Called to counter</p>
+          <b id="last-call-token">A-000</b>
+          <small id="last-call-meta"></small>
+        </div>
+        <p class="error" id="call-error" hidden></p>
+        <p style="margin-top:18px"><button class="link-btn" id="sign-out">Sign out</button></p>
+      </section>
+
+      <section class="card">
+        <div class="queue-head">
+          <h2>Waiting patients</h2>
+          <span class="muted" id="queue-count">0 waiting</span>
+        </div>
+        <ul class="queue-list" id="queue-list"></ul>
+      </section>
+    </div>
+  </main>
+
+  <footer class="served-by" id="served-by"></footer>
+
+  <script src="js/common.js"></script>
+  <script src="js/staff.js"></script>
+</body>
+</html>

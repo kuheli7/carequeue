@@ -1,0 +1,16 @@
+# Local development only: runs the app with Redis on http://localhost:3100.
+# The PIN below is a throwaway local value; the cluster uses a Kubernetes Secret.
+services:
+  app:
+    build: ./app
+    ports:
+      - "3100:3000"
+    environment:
+      REDIS_URL: redis://redis:6379
+      STAFF_PIN: "1234"
+      CLINIC_NAME: CareQueue Clinic (local)
+    depends_on:
+      - redis
+  redis:
+    image: redis:7.4-alpine
+    command: ["redis-server", "--appendonly", "yes"]

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Waiting room</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="board">
+  <header class="board-head">
+    <div>
+      <h1 data-clinic-name>CareQueue Clinic</h1>
+      <p data-clinic-tagline>Outpatient Department</p>
+    </div>
+    <div class="clock" id="clock">--:--</div>
+  </header>
+
+  <p class="notice" id="board-error" hidden></p>
+
+  <main>
+    <section>
+      <h2>Now serving</h2>
+      <div class="tiles" id="tiles"></div>
+    </section>
+    <section>
+      <h2>Next in line</h2>
+      <ol class="next-list" id="next-list"></ol>
+    </section>
+  </main>
+
+  <div class="board-stats">
+    <span>Waiting<b id="b-waiting">0</b></span>
+    <span>Seen today<b id="b-served">0</b></span>
+    <span>Average wait<b id="b-avg">0 min</b></span>
+  </div>
+
+  <footer class="served-by" id="served-by"></footer>
+
+  <script src="js/common.js"></script>
+  <script src="js/board.js"></script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Take a token</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">+</div>
+      <div>
+        <h1 data-clinic-name>CareQueue Clinic</h1>
+        <p data-clinic-tagline>Outpatient Department</p>
+      </div>
+    </div>
+    <nav>
+      <a href="./" class="active">Take a token</a>
+      <a href="display">Waiting room</a>
+      <a href="staff">Staff</a>
+    </nav>
+  </header>
+
+  <main class="kiosk">
+    <div>
+      <section class="card" id="take-card">
+        <h2>Get your token</h2>
+        <p class="muted">Take a token and have a seat in the waiting room. Your number will show on the
+          screen when a doctor is free, and this page will tell you which counter to go to.</p>
+        <form id="token-form">
+          <label for="name">Your name <span>(optional, only the staff can see it)</span></label>
+          <input type="text" id="name" maxlength="40" autocomplete="off" placeholder="e.g. Priya">
+          <button type="submit" class="btn primary" id="take-btn">Get my token</button>
+        </form>
+        <p class="error" id="form-error" hidden></p>
+      </section>
+
+      <section class="card ticket" id="ticket" hidden>
+        <div class="ticket-top">
+          <p class="ticket-label">Your token</p>
+          <p class="ticket-number" id="ticket-number">A-000</p>
+          <p class="ticket-status" id="ticket-status">Please wait to be called</p>
+        </div>
+        <div class="tear"></div>
+        <dl class="ticket-meta">
+          <div><dt>People ahead</dt><dd id="ticket-ahead">0</dd></div>
+          <div><dt>Estimated wait</dt><dd id="ticket-wait">-</dd></div>
+        </dl>
+        <div class="ticket-actions">
+          <button class="btn ghost" id="new-token">Take another token</button>
+        </div>
+      </section>
+    </div>
+
+    <aside class="card live">
+      <h2>Now serving</h2>
+      <ul class="counters" id="now-serving"></ul>
+      <p class="live-stats"><b id="waiting-count">0</b> waiting &nbsp;·&nbsp; <b id="served-count">0</b> seen today
+        &nbsp;·&nbsp; average wait <b id="avg-wait">0</b> min</p>
+      <p class="notice" id="board-error" hidden></p>
+    </aside>
+  </main>
+
+  <footer class="served-by" id="served-by"></footer>
+
+  <script src="js/common.js"></script>
+  <script src="js/kiosk.js"></script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+# Argo CD watches the k8s/ folder of this repository and keeps the cluster
+# in sync with it. Apply once:  kubectl apply -f argocd/application.yaml
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: carequeue
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/kuheli7/carequeue.git
+    targetRevision: main
+    path: k8s
+    directory:
+      recurse: true
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: carequeue
+  syncPolicy:
+    automated:
+      prune: true     # delete resources that were removed from Git
+      selfHeal: true  # undo manual changes made with kubectl
+    syncOptions:
+      - CreateNamespace=true

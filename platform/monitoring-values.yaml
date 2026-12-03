@@ -1,0 +1,57 @@
+# Values for the kube-prometheus-stack Helm chart (Prometheus, Alertmanager,
+# Grafana, kube-state-metrics and node-exporter), tuned for a local
+# Docker Desktop (kind) cluster.
+
+# These control-plane parts are not reachable on kind; turning them off
+# avoids permanent "target down" alerts.
+kubeEtcd:
+  enabled: false
+kubeScheduler:
+  enabled: false
+kubeControllerManager:
+  enabled: false
+kubeProxy:
+  enabled: false
+
+prometheus:
+  prometheusSpec:
+    # Pick up ServiceMonitors and PrometheusRules from every namespace,
+    # not only the ones created by this chart.
+    serviceMonitorSelectorNilUsesHelmValues: false
+    podMonitorSelectorNilUsesHelmValues: false
+    ruleSelectorNilUsesHelmValues: false
+    scrapeInterval: 15s
+    evaluationInterval: 15s
+    retention: 3d
+    resources:
+      requests:
+        cpu: 200m
+        memory: 512Mi
+      limits:
+        memory: 1536Mi
+
+alertmanager:
+  alertmanagerSpec:
+    resources:
+      requests:
+        cpu: 20m
+        memory: 64Mi
+
+grafana:
+  # Admin login comes from a Secret created with kubectl, so no password
+  # is stored in this public repository.
+  admin:
+    existingSecret: grafana-admin
+    userKey: admin-user
+    passwordKey: admin-password
+  defaultDashboardsTimezone: browser
+  sidecar:
+    dashboards:
+      enabled: true
+      label: grafana_dashboard
+      searchNamespace: ALL
+
+prometheus-node-exporter:
+  # Docker Desktop's nodes do not support the shared root mount.
+  hostRootFsMount:
+    enabled: false

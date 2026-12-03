@@ -1,0 +1,17 @@
+# Tells Prometheus to scrape /metrics from every CareQueue pod every 15s.
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: carequeue
+  namespace: carequeue
+  labels:
+    app.kubernetes.io/part-of: carequeue
+    release: monitoring
+spec:
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: carequeue
+  endpoints:
+    - port: http
+      path: /metrics
+      interval: 15s

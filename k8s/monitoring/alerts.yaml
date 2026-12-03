@@ -1,0 +1,52 @@
+# Alert rules evaluated by Prometheus and sent to Alertmanager.
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: carequeue-alerts
+  namespace: carequeue
+  labels:
+    app.kubernetes.io/part-of: carequeue
+    release: monitoring
+spec:
+  groups:
+    - name: carequeue
+      rules:
+        - alert: CareQueueAppDown
+          expr: absent(up{namespace="carequeue", job="carequeue"} == 1)
+          for: 1m
+          labels:
+            severity: critical
+          annotations:
+            summary: No CareQueue pod is answering
+            description: Prometheus has not been able to scrape any CareQueue pod for 1 minute.
+
+        - alert: CareQueueRedisDown
+          expr: >
+            max(carequeue_redis_up{namespace="carequeue"}) == 0
+            or kube_deployment_status_replicas_available{namespace="carequeue", deployment="redis"} == 0
+          for: 30s
+          labels:
+            severity: critical
+          annotations:
+            summary: Redis is down, patients cannot take tokens
+            description: The app pods cannot reach Redis, so the queue routes return 503.
+
+        - alert: CareQueueHighErrorRate
+          expr: >
+            sum(rate(carequeue_http_requests_total{namespace="carequeue", status=~"5.."}[2m]))
+            / sum(rate(carequeue_http_requests_total{namespace="carequeue"}[2m])) > 0.05
+          for: 1m
+          labels:
+            severity: warning
+          annotations:
+            summary: More than 5% of requests are failing
+            description: '{{ $value | humanizePercentage }} of CareQueue requests returned a 5xx error.'
+
+        - alert: CareQueueLongQueue
+          expr: max(carequeue_queue_length{namespace="carequeue"}) > 40
+          for: 2m
+          labels:
+            severity: warning
+          annotations:
+            summary: More than 40 patients are waiting
+            description: The queue has been longer than 40 for 2 minutes. Consider opening another counter.

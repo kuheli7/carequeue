@@ -2,7 +2,7 @@
 
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { formatToken, estimateWaitMinutes, cleanName, TOKEN_ID } = require('../src/queue');
+const { formatToken, estimateWaitMinutes, cleanName, queueScore, TOKEN_ID } = require('../src/queue');
 
 test('token numbers are padded to three digits', () => {
   assert.equal(formatToken('A', 7), 'A-007');
@@ -28,4 +28,10 @@ test('token id pattern accepts real tokens only', () => {
   assert.ok(TOKEN_ID.test('A-001'));
   assert.ok(!TOKEN_ID.test('a-1'));
   assert.ok(!TOKEN_ID.test('A-001; DROP'));
+});
+
+test('priority tokens always sort before general tokens', () => {
+  const now = Date.now();
+  assert.ok(queueScore(now + 60000, true) < queueScore(now, false));
+  assert.ok(queueScore(now, true) < queueScore(now + 1, true));
 });

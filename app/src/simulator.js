@@ -25,7 +25,7 @@ async function patients() {
   for (;;) {
     await sleep(isRush() ? between(2000, 4000) : between(8000, 16000));
     try {
-      const res = await request(BASE, 'POST', '/api/tokens', { body: { name: pick(NAMES) } });
+      const res = await request(BASE, 'POST', '/api/tokens', { body: { name: pick(NAMES), senior: Math.random() < 0.25 } });
       console.log(`[patient] ${res.status} ${res.body?.token ?? res.body?.error ?? ''} via ${res.servedBy}`);
     } catch (err) {
       console.log(`[patient] failed: ${err.message}`);

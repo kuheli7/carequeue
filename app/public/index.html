@@ -31,6 +31,7 @@
         <form id="token-form">
           <label for="name">Your name <span>(optional, only the staff can see it)</span></label>
           <input type="text" id="name" maxlength="40" autocomplete="off" placeholder="e.g. Priya">
+          <label class="check"><input type="checkbox" id="senior"> Senior citizen (60+) <span>priority token</span></label>
           <button type="submit" class="btn primary" id="take-btn">Get my token</button>
         </form>
         <p class="error" id="form-error" hidden></p>
@@ -38,7 +39,7 @@
 
       <section class="card ticket" id="ticket" hidden>
         <div class="ticket-top">
-          <p class="ticket-label">Your token</p>
+          <p class="ticket-label" id="ticket-label">Your token</p>
           <p class="ticket-number" id="ticket-number">A-000</p>
           <p class="ticket-status" id="ticket-status">Please wait to be called</p>
         </div>

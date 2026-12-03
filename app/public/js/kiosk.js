@@ -8,6 +8,7 @@ function showTicket(id) {
   takeCard.hidden = true;
   ticket.hidden = false;
   document.getElementById('ticket-number').textContent = id;
+  document.getElementById('ticket-label').textContent = id.startsWith('S-') ? 'Your priority token' : 'Your token';
 }
 
 function renderStatus(data) {
@@ -45,7 +46,7 @@ form.addEventListener('submit', async (event) => {
   const button = document.getElementById('take-btn');
   button.disabled = true;
   formError.hidden = true;
-  const res = await api('api/tokens', { method: 'POST', body: { name: document.getElementById('name').value } });
+  const res = await api('api/tokens', { method: 'POST', body: { name: document.getElementById('name').value, senior: document.getElementById('senior').checked } });
   button.disabled = false;
   if (!res.ok) {
     formError.textContent = res.data?.error || 'Could not create a token. Please try again.';
@@ -54,6 +55,7 @@ form.addEventListener('submit', async (event) => {
   }
   localStorage.setItem(STORAGE_KEY, res.data.token);
   document.getElementById('name').value = '';
+  document.getElementById('senior').checked = false;
   showTicket(res.data.token);
   renderStatus({ status: 'waiting', ...res.data });
   refreshBoard();

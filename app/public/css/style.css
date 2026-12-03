@@ -66,6 +66,12 @@ input:focus { outline: 2px solid var(--teal); outline-offset: 1px; background: #
 .btn.ghost { background: transparent; color: var(--teal); border: 1px solid var(--line); }
 .btn.ghost:hover { background: var(--teal-soft); }
 .btn:disabled { opacity: 0.55; cursor: wait; }
+.check { display: flex; align-items: center; gap: 10px; font-weight: 600; padding: 4px 0 6px; cursor: pointer; }
+.check input { width: 18px; height: 18px; accent-color: var(--teal); }
+.tag {
+  font-style: normal; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;
+  color: #8a4b12; background: #fdf1e6; border-radius: 999px; padding: 2px 8px; vertical-align: 1px;
+}
 .error { margin-top: 14px; color: var(--coral); font-size: 14px; }
 
 /* Token slip */

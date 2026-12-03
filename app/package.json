@@ -1,12 +1,12 @@
 {
   "name": "carequeue",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "CareQueue - token queue system for a clinic outpatient department",
   "main": "src/server.js",
   "private": true,
   "scripts": {
     "start": "node src/server.js",
-    "test": "node --test"
+    "test": "node --test --test-reporter=spec"
   },
   "engines": {
     "node": ">=22"

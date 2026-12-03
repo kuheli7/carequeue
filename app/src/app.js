@@ -63,12 +63,12 @@ function createApp({ store, config, logger = console }) {
   // Patient takes a token.
   app.post('/api/tokens', async (req, res) => {
     const name = cleanName(req.body?.name);
-    const type = 'general';
+    const type = req.body?.senior === true ? 'senior' : 'general';
     const prefix = TOKEN_TYPES[type];
     const now = Date.now();
     const number = await store.nextNumber(prefix);
     const token = { id: formatToken(prefix, number), type, name, issuedAt: now };
-    await store.addToken(token, queueScore(now));
+    await store.addToken(token, queueScore(now, type === 'senior'));
     metrics.tokensIssued.inc({ type });
     const ahead = (await store.rank(token.id)) ?? 0;
     res.status(201).json({

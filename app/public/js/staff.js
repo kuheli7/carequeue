@@ -71,6 +71,12 @@ async function refreshQueue() {
     const li = document.createElement('li');
     const name = document.createElement('div');
     name.textContent = t.name || 'Walk-in patient';
+    if (t.type === 'senior') {
+      const tag = document.createElement('em');
+      tag.className = 'tag';
+      tag.textContent = 'Senior';
+      name.append(' ', tag);
+    }
     const since = document.createElement('span');
     since.textContent = `waiting ${timeAgo(t.issuedAt)}`;
     li.append(bold(t.token), name, since);

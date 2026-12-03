@@ -114,3 +114,18 @@ test('metrics endpoint exposes queue metrics', async (t) => {
   assert.match(res.text, /carequeue_redis_up 1/);
   assert.match(res.text, /carequeue_http_requests_total/);
 });
+
+test('senior citizens get an S token and are called first', async (t) => {
+  const app = await startApp();
+  t.after(app.close);
+  await app.call('POST', '/api/tokens', { body: { name: 'Asha' } });
+  await app.call('POST', '/api/tokens', { body: { name: 'Ben' } });
+  const senior = await app.call('POST', '/api/tokens', { body: { name: 'Gopal', senior: true } });
+  assert.equal(senior.body.token, 'S-001');
+  assert.equal(senior.body.ahead, 0);
+
+  const first = await app.call('POST', '/api/staff/call-next', { body: { counter: 1 }, pin: PIN });
+  assert.equal(first.body.token, 'S-001');
+  const second = await app.call('POST', '/api/staff/call-next', { body: { counter: 1 }, pin: PIN });
+  assert.equal(second.body.token, 'A-001');
+});

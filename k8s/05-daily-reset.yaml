@@ -29,7 +29,7 @@ spec:
             runAsUser: 1000
           containers:
             - name: reset
-              image: docker.io/kuheli7/carequeue:2720e3e
+              image: docker.io/kuheli7/carequeue:9cf148b
               command: ["node", "src/reset.js"]
               env:
                 - name: TARGET_URL

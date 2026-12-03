@@ -1,0 +1,16 @@
+# Non-secret settings, passed to the app as environment variables.
+# The staff PIN is NOT here: it lives in the Secret "carequeue-secret",
+# which is created with kubectl and never committed to this public repo.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: carequeue-config
+  namespace: carequeue
+  labels:
+    app.kubernetes.io/part-of: carequeue
+data:
+  CLINIC_NAME: "Greenfield Community Clinic"
+  CLINIC_TAGLINE: "Outpatient Department · General Medicine"
+  COUNTERS: "3"
+  AVG_CONSULT_MINUTES: "8"
+  REDIS_URL: "redis://redis:6379"

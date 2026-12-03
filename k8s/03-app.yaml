@@ -1,0 +1,107 @@
+# The CareQueue web app: 3 replicas behind one Service.
+# The image tag below is updated automatically by the CI/CD pipeline.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: carequeue
+  namespace: carequeue
+  labels:
+    app.kubernetes.io/name: carequeue
+    app.kubernetes.io/part-of: carequeue
+spec:
+  replicas: 3
+  revisionHistoryLimit: 5
+  minReadySeconds: 5
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1        # start one new pod at a time
+      maxUnavailable: 0  # never drop below 3 ready pods during an update
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: carequeue
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: carequeue
+        app.kubernetes.io/part-of: carequeue
+    spec:
+      terminationGracePeriodSeconds: 20
+      # Spread the pods over the worker nodes.
+      topologySpreadConstraints:
+        - maxSkew: 1
+          topologyKey: kubernetes.io/hostname
+          whenUnsatisfiable: ScheduleAnyway
+          labelSelector:
+            matchLabels:
+              app.kubernetes.io/name: carequeue
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: carequeue
+          image: docker.io/kuheli7/carequeue:initial
+          ports:
+            - name: http
+              containerPort: 3000
+          envFrom:
+            - configMapRef:
+                name: carequeue-config
+          env:
+            - name: STAFF_PIN
+              valueFrom:
+                secretKeyRef:
+                  name: carequeue-secret
+                  key: STAFF_PIN
+            - name: POD_NAME
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.name
+            - name: NODE_NAME
+              valueFrom:
+                fieldRef:
+                  fieldPath: spec.nodeName
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: http
+            initialDelaySeconds: 3
+            periodSeconds: 5
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: http
+            initialDelaySeconds: 10
+            periodSeconds: 10
+            failureThreshold: 3
+          resources:
+            requests:
+              cpu: 50m
+              memory: 64Mi
+            limits:
+              cpu: 500m
+              memory: 256Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: carequeue
+  namespace: carequeue
+  labels:
+    app.kubernetes.io/name: carequeue
+    app.kubernetes.io/part-of: carequeue
+spec:
+  type: ClusterIP
+  selector:
+    app.kubernetes.io/name: carequeue
+  ports:
+    - name: http
+      port: 80
+      targetPort: http

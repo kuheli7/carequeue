@@ -1,0 +1,54 @@
+# Patient simulator: imitates patients taking tokens and the three counters
+# calling them, so the dashboards always have live data. It uses the same
+# image as the app with a different start command.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: patient-simulator
+  namespace: carequeue
+  labels:
+    app.kubernetes.io/name: patient-simulator
+    app.kubernetes.io/part-of: carequeue
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: patient-simulator
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: patient-simulator
+        app.kubernetes.io/part-of: carequeue
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+      containers:
+        - name: simulator
+          image: docker.io/kuheli7/carequeue:initial
+          command: ["node", "src/simulator.js"]
+          env:
+            - name: TARGET_URL
+              value: http://carequeue
+            - name: PHASE_MINUTES
+              value: "5"
+            - name: COUNTERS
+              valueFrom:
+                configMapKeyRef:
+                  name: carequeue-config
+                  key: COUNTERS
+            - name: STAFF_PIN
+              valueFrom:
+                secretKeyRef:
+                  name: carequeue-secret
+                  key: STAFF_PIN
+          resources:
+            requests:
+              cpu: 20m
+              memory: 48Mi
+            limits:
+              cpu: 200m
+              memory: 128Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true

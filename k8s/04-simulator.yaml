@@ -25,7 +25,7 @@ spec:
         runAsUser: 1000
       containers:
         - name: simulator
-          image: docker.io/kuheli7/carequeue:2720e3e
+          image: docker.io/kuheli7/carequeue:da04323
           command: ["node", "src/simulator.js"]
           env:
             - name: TARGET_URL

@@ -63,10 +63,11 @@ The pipeline needs two repository secrets: `DOCKERHUB_USERNAME` and `DOCKERHUB_T
 ## Opening the UIs
 
 ```bash
-kubectl -n carequeue port-forward svc/carequeue 8080:80              # app: http://localhost:8080
-kubectl -n monitoring port-forward svc/monitoring-grafana 3001:80    # Grafana
-kubectl -n monitoring port-forward svc/monitoring-kube-prometheus-prometheus 9090:9090
-kubectl -n argocd port-forward svc/argocd-server 8443:443            # Argo CD
+kubectl -n carequeue port-forward svc/carequeue 8088:80                                # app: http://localhost:8088
+kubectl -n monitoring port-forward svc/monitoring-grafana 3002:80                      # Grafana: http://localhost:3002
+kubectl -n monitoring port-forward svc/monitoring-kube-prometheus-prometheus 9091:9090    # Prometheus: http://localhost:9091
+kubectl -n monitoring port-forward svc/monitoring-kube-prometheus-alertmanager 9094:9093  # Alertmanager: http://localhost:9094
+kubectl -n argocd port-forward svc/argocd-server 8443:443                              # Argo CD: https://localhost:8443
 ```
 
 ## API
